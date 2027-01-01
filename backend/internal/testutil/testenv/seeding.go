@@ -34,7 +34,7 @@ func (e *Env) SeedUser(t *testing.T) (users.User, error) {
 }
 
 func (e *Env) SeedProduct(t *testing.T) (products.Product, error) {
-	p := products.NewProduct(uuid.New(), "Test Product", money.MoneyFrom(100), "productcode1")
+	p := products.NewProduct(uuid.New(), "Test Product", money.MoneyFrom(100), products.ProductCode(uuid.NewString()))
 
 	return p, e.App.Txm.WithTx(t.Context(), func(tx *sql.Tx) error {
 		err := e.App.Repos.Products.CreateProduct(
