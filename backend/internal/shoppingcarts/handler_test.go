@@ -14,8 +14,6 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-const module = "shoppingcart"
-
 func Test_CreateEmptyCart(t *testing.T) {
 
 	t.Parallel()
