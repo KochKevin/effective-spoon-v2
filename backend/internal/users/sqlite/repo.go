@@ -75,3 +75,27 @@ func (r *Repo) CreateUser(ctx context.Context, tx *sql.Tx, user users.User) erro
 	return nil
 
 }
+
+func (r *Repo) GetAll(ctx context.Context, tx *sql.Tx) ([]users.User, error) {
+	userModels, err := r.Queries.WithTx(tx).GetAllUsers(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("in get user query: %w", err)
+	}
+
+	var usersResult []users.User
+
+	for _, user := range userModels {
+		usersResult = append(
+			usersResult,
+			users.UserFrom(
+				user.ID,
+				user.Name,
+				money.MoneyFrom(int(user.Balance)),
+				users.Usercode(user.Code),
+				userssapi.UserRole(user.Role),
+			),
+		)
+	}
+
+	return usersResult, nil
+}

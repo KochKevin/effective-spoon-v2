@@ -60,6 +60,59 @@ func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) error {
 	return err
 }
 
+const getAllUsers = `-- name: GetAllUsers :many
+SELECT
+users.id,
+users.name,
+users.code,
+CAST(COALESCE(
+(
+    SELECT SUM(user_transactions.amount)
+    FROM user_transactions
+    WHERE user_transactions.user_id = users.id
+),0
+) AS INTEGER) as balance, -- Fallback to zero if no transaction exists
+users.role
+FROM users
+`
+
+type GetAllUsersRow struct {
+	ID      uuid.UUID `json:"id"`
+	Name    string    `json:"name"`
+	Code    string    `json:"code"`
+	Balance int64     `json:"balance"`
+	Role    string    `json:"role"`
+}
+
+func (q *Queries) GetAllUsers(ctx context.Context) ([]GetAllUsersRow, error) {
+	rows, err := q.db.QueryContext(ctx, getAllUsers)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GetAllUsersRow
+	for rows.Next() {
+		var i GetAllUsersRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Name,
+			&i.Code,
+			&i.Balance,
+			&i.Role,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getUser = `-- name: GetUser :one
 SELECT
 users.id,

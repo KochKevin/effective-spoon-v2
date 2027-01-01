@@ -50,7 +50,7 @@ func (s *ShoppingCart) IncreaseProductAmount(product products.Product, addAsFree
 	for i := range s.LineItems {
 
 		if s.LineItems[i].Product.Id == product.Id {
-			slog.Debug("increase amount on product", "product_id" ,product.Id.String())
+			slog.Debug("increase amount on product", "product_id", product.Id.String())
 
 			if addAsFreeProduct {
 				s.LineItems[i].Amount.IncreaseFreeAmount()
