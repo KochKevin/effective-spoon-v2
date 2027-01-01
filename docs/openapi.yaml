@@ -247,6 +247,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/User'
+        '5XX':
+          description: Unexpected Server error.
 
 
 
@@ -425,6 +427,7 @@ components:
         - name
         - balance
         - price
+        - role
       properties:
         userId:
           type: string
@@ -438,11 +441,18 @@ components:
           type: number
           examples: 
             - 10.0
+        role:
+          $ref: '#/components/schemas/UserRole'
+          
 
     SSEEvent:
       type: string
       enum: [user.login, shoppingcart.update, chargement_intent.completed, event.end]
 
+
+    UserRole:
+      type: string
+      enum: [user, admin]
 
 
     

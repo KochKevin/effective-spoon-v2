@@ -4,11 +4,9 @@ import (
 	"context"
 	"errors"
 	"log/slog"
-	"net/http"
 
 	authservice "github.com/KochKevin/effective-spoon-v2/internal/auth/service"
 	userssapi "github.com/KochKevin/effective-spoon-v2/internal/users/generated"
-	"github.com/go-chi/render"
 	"github.com/google/uuid"
 )
 
@@ -20,36 +18,24 @@ type Api struct {
 	Service Service
 }
 
-func (a *Api) ToDto(user User) userssapi.User {
-
-	return userssapi.User{
-		UserId:  user.Id.String(),
-		Name:    user.Name,
-		Balance: user.Balance.GetAsEuro(),
-	}
-
-}
-
-//a *Api github.com/KochKevin/effective-spoon-v2/internal/users/generated.ServerInterface
-
-// Get the currently logged in user
-// (GET /users/current)
-func (a *Api) GetUsersCurrent(w http.ResponseWriter, r *http.Request) {
-
-	userId, ok := authservice.UserIdFrom(r.Context())
+// GetUsersCurrent implements [userssapi.StrictServerInterface].
+func (a *Api) GetUsersCurrent(ctx context.Context, request userssapi.GetUsersCurrentRequestObject) (userssapi.GetUsersCurrentResponseObject, error) {
+	userId, ok := authservice.UserIdFrom(ctx)
 	if !ok {
 		err := errors.New("cannot get user_id from context")
 		slog.Error(err.Error())
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
-		return
+		return userssapi.GetUsersCurrent5XXResponse{StatusCode: 500}, nil
 	}
 
-	user, err := a.Service.GetUser(r.Context(), userId)
+	user, err := a.Service.GetUser(ctx, userId)
 	if err != nil {
 		slog.Error("get user", "err", err)
-		render.Status(r, http.StatusInternalServerError)
+		return userssapi.GetUsersCurrent5XXResponse{StatusCode: 500}, nil
 	}
 
-	render.JSON(w, r, a.ToDto(user))
-
+	return userssapi.GetUsersCurrent200JSONResponse{
+		UserId:  user.Id.String(),
+		Name:    user.Name,
+		Balance: user.Balance.GetAsEuro(),
+	}, nil
 }
