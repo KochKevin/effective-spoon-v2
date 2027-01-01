@@ -1,9 +1,6 @@
 name: lint
 on:
   push:
-    branches:
-      - main
-      - mvp
   pull_request:
 
 permissions:
@@ -65,23 +62,23 @@ jobs:
 
     - task build:linux-arm
 
-gotest:
-    needs: build
-    name: gotest
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
-    steps:
-      - uses: actions/checkout@v4
+  gotest:
+      needs: build
+      name: gotest
+      runs-on: ubuntu-latest
+      defaults:
+        run:
+          working-directory: backend
+      steps:
+        - uses: actions/checkout@v4
 
-      # Do proper task build later. This is currently just a hack to get the linter working
-      - name: Create dummy embed directory for CI
-        run: mkdir -p backend/internal/server/dist && touch backend/internal/server/dist/.gitkeep
+        # Do proper task build later. This is currently just a hack to get the linter working
+        - name: Create dummy embed directory for CI
+          run: mkdir -p backend/internal/server/dist && touch backend/internal/server/dist/.gitkeep
 
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: backend/go.mod
-          cache-dependency-path: backend/go.sum
-      - name: Run tests
-        run: go test -race ./...
+        - uses: actions/setup-go@v5
+          with:
+            go-version-file: backend/go.mod
+            cache-dependency-path: backend/go.sum
+        - name: Run tests
+          run: go test -race ./...
