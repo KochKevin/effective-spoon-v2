@@ -52,7 +52,21 @@ jobs:
         - name: Run govulncheck
           run: govulncheck ./...
 
-  gotest:
+  
+      
+  build:
+    name: Build
+    runs-on: ubuntu-24.04-arm
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install Task
+      uses: go-task/setup-task@v2
+
+    - task build:linux-arm
+
+gotest:
+    needs: build
     name: gotest
     runs-on: ubuntu-latest
     defaults:
@@ -71,5 +85,3 @@ jobs:
           cache-dependency-path: backend/go.sum
       - name: Run tests
         run: go test -race ./...
-
-      
