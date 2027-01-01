@@ -9,7 +9,8 @@ CAST(COALESCE(
     FROM user_transactions
     WHERE user_transactions.user_id = users.id
 ),0
-) AS INTEGER) as balance -- Fallback to zero if no transaction exists
+) AS INTEGER) as balance, -- Fallback to zero if no transaction exists
+users.role
 FROM users
 WHERE users.id = ?;
 
@@ -25,9 +26,10 @@ WHERE users.code = ?;
 INSERT INTO users(
     id,
     name,
-    code
+    code,
+    role
 )
-VALUES (?,?,?);
+VALUES (?,?,?,?);
 
 
 -- name: CreateTransaction :one

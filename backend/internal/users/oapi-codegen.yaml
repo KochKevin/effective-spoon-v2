@@ -1,8 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/oapi-codegen/oapi-codegen/main/configuration-schema.json
+
+# run: go tool oapi-codegen -config oapi-codegen.yaml ../../../docs/openapi.yaml
 package: userssapi
 generate:
   chi-server: true
   models: true
+  strict-server: true
 output: ./generated/handler.gen.go
 
 output-options:

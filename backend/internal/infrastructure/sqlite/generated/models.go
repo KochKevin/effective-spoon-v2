@@ -62,6 +62,7 @@ type User struct {
 	ID   uuid.UUID `json:"id"`
 	Name string    `json:"name"`
 	Code string    `json:"code"`
+	Role string    `json:"role"`
 }
 
 type UserTransaction struct {

@@ -10,6 +10,7 @@ import (
 	sqlc "github.com/KochKevin/effective-spoon-v2/internal/infrastructure/sqlite/generated"
 	"github.com/KochKevin/effective-spoon-v2/internal/money"
 	"github.com/KochKevin/effective-spoon-v2/internal/users"
+	userssapi "github.com/KochKevin/effective-spoon-v2/internal/users/generated"
 	"github.com/google/uuid"
 )
 
@@ -25,7 +26,7 @@ func (r *Repo) GetUser(ctx context.Context, tx *sql.Tx, id uuid.UUID) (users.Use
 		return users.User{}, err
 	}
 
-	return users.UserFrom(user.ID, user.Name, money.MoneyFrom(int(user.Balance)), users.Usercode(user.Code)), nil
+	return users.UserFrom(user.ID, user.Name, money.MoneyFrom(int(user.Balance)), users.Usercode(user.Code), userssapi.UserRole(user.Role)), nil
 }
 
 func (r *Repo) CreateTransaction(ctx context.Context, tx *sql.Tx, transaction users.Transaction) (users.Transaction, error) {
@@ -64,6 +65,7 @@ func (r *Repo) CreateUser(ctx context.Context, tx *sql.Tx, user users.User) erro
 		ID:   user.Id,
 		Name: user.Name,
 		Code: string(user.Code),
+		Role: string(user.Role),
 	})
 
 	if err != nil {

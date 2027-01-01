@@ -117,10 +117,7 @@ func (a *Application) protectedApiRoute(r chi.Router) {
 		}, r)
 
 	//Users
-	userssapi.HandlerFromMux(
-		&users.Api{
-			Service: a.Services.User,
-		}, r)
+	userssapi.HandlerFromMux(userssapi.NewStrictHandler(&users.Api{Service: a.Services.User}, nil), r)
 
 	chargementsapi.HandlerFromMux(&chargements.Api{
 		Service: a.Services.Chargement,
