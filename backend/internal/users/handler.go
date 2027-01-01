@@ -37,5 +37,6 @@ func (a *Api) GetUsersCurrent(ctx context.Context, request userssapi.GetUsersCur
 		UserId:  user.Id.String(),
 		Name:    user.Name,
 		Balance: user.Balance.GetAsEuro(),
+		Role:    user.Role,
 	}, nil
 }

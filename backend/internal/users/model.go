@@ -2,6 +2,7 @@ package users
 
 import (
 	"github.com/KochKevin/effective-spoon-v2/internal/money"
+	userssapi "github.com/KochKevin/effective-spoon-v2/internal/users/generated"
 	"github.com/google/uuid"
 )
 
@@ -21,14 +22,16 @@ type User struct {
 	Name    string
 	Balance money.Money
 	Code    Usercode
+	Role    userssapi.UserRole
 }
 
-func UserFrom(id uuid.UUID, name string, balance money.Money, usercode Usercode) User {
+func UserFrom(id uuid.UUID, name string, balance money.Money, usercode Usercode, role userssapi.UserRole) User {
 	return User{
 		Id:      id,
 		Name:    name,
 		Balance: balance,
 		Code:    usercode,
+		Role:    role,
 	}
 }
 

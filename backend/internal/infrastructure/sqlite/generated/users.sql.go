@@ -37,19 +37,26 @@ const createUser = `-- name: CreateUser :exec
 INSERT INTO users(
     id,
     name,
-    code
+    code,
+    role
 )
-VALUES (?,?,?)
+VALUES (?,?,?,?)
 `
 
 type CreateUserParams struct {
 	ID   uuid.UUID `json:"id"`
 	Name string    `json:"name"`
 	Code string    `json:"code"`
+	Role string    `json:"role"`
 }
 
 func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) error {
-	_, err := q.db.ExecContext(ctx, createUser, arg.ID, arg.Name, arg.Code)
+	_, err := q.db.ExecContext(ctx, createUser,
+		arg.ID,
+		arg.Name,
+		arg.Code,
+		arg.Role,
+	)
 	return err
 }
 
@@ -64,7 +71,8 @@ CAST(COALESCE(
     FROM user_transactions
     WHERE user_transactions.user_id = users.id
 ),0
-) AS INTEGER) as balance -- Fallback to zero if no transaction exists
+) AS INTEGER) as balance, -- Fallback to zero if no transaction exists
+users.role
 FROM users
 WHERE users.id = ?
 `
@@ -74,6 +82,7 @@ type GetUserRow struct {
 	Name    string    `json:"name"`
 	Code    string    `json:"code"`
 	Balance int64     `json:"balance"`
+	Role    string    `json:"role"`
 }
 
 func (q *Queries) GetUser(ctx context.Context, id uuid.UUID) (GetUserRow, error) {
@@ -84,6 +93,7 @@ func (q *Queries) GetUser(ctx context.Context, id uuid.UUID) (GetUserRow, error)
 		&i.Name,
 		&i.Code,
 		&i.Balance,
+		&i.Role,
 	)
 	return i, err
 }
