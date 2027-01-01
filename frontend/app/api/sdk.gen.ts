@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, ServerSentEventsResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { GetEventsCurrentData, GetEventsCurrentResponses, GetEventsCurrentUsageCurrentData, GetEventsCurrentUsageCurrentResponses, GetProductsData, GetProductsResponses, GetPushesData, GetPushesResponse, GetPushesResponses, GetShoppingCartsCurrentData, GetShoppingCartsCurrentResponses, GetUsersCurrentData, GetUsersCurrentErrors, GetUsersCurrentResponses, PostAuthLogoutData, PostAuthLogoutResponses, PostAuthUsercodeData, PostAuthUsercodeResponses, PostChargementsCurrentCancelData, PostChargementsCurrentCancelResponses, PostChargementsCurrentData, PostChargementsCurrentResponses, PostEventsCurrentData, PostEventsCurrentResponses, PostInputBarcodeData, PostInputBarcodeResponses, PostInputRfidData, PostInputRfidResponses, PostShoppingCartsCurrentCancelData, PostShoppingCartsCurrentCancelResponses, PostShoppingCartsCurrentCheckoutData, PostShoppingCartsCurrentCheckoutResponses, PostShoppingCartsCurrentData, PostShoppingCartsCurrentDecreaseData, PostShoppingCartsCurrentDecreaseResponses, PostShoppingCartsCurrentIncreaseData, PostShoppingCartsCurrentIncreaseResponses, PostShoppingCartsCurrentResponses, PutShoppingCartsCurrentUseEventData, PutShoppingCartsCurrentUseEventResponses } from './types.gen';
+import type { GetEventsCurrentData, GetEventsCurrentResponses, GetEventsCurrentUsageCurrentData, GetEventsCurrentUsageCurrentResponses, GetProductsData, GetProductsResponses, GetPushesData, GetPushesResponse, GetPushesResponses, GetShoppingCartsCurrentData, GetShoppingCartsCurrentResponses, GetUsersCurrentData, GetUsersCurrentErrors, GetUsersCurrentResponses, GetUsersData, GetUsersErrors, GetUsersResponses, PostAuthLogoutData, PostAuthLogoutResponses, PostAuthUsercodeData, PostAuthUsercodeResponses, PostChargementsCurrentCancelData, PostChargementsCurrentCancelResponses, PostChargementsCurrentData, PostChargementsCurrentResponses, PostEventsCurrentData, PostEventsCurrentResponses, PostInputBarcodeData, PostInputBarcodeResponses, PostInputRfidData, PostInputRfidResponses, PostShoppingCartsCurrentCancelData, PostShoppingCartsCurrentCancelResponses, PostShoppingCartsCurrentCheckoutData, PostShoppingCartsCurrentCheckoutResponses, PostShoppingCartsCurrentData, PostShoppingCartsCurrentDecreaseData, PostShoppingCartsCurrentDecreaseResponses, PostShoppingCartsCurrentIncreaseData, PostShoppingCartsCurrentIncreaseResponses, PostShoppingCartsCurrentResponses, PutShoppingCartsCurrentUseEventData, PutShoppingCartsCurrentUseEventResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -113,6 +113,11 @@ export const putShoppingCartsCurrentUseEvent = <ThrowOnError extends boolean = f
  * Get the currently logged in user
  */
 export const getUsersCurrent = <ThrowOnError extends boolean = false>(options?: Options<GetUsersCurrentData, ThrowOnError>): RequestResult<GetUsersCurrentResponses, GetUsersCurrentErrors, ThrowOnError> => (options?.client ?? client).get<GetUsersCurrentResponses, GetUsersCurrentErrors, ThrowOnError>({ url: '/users/current', ...options });
+
+/**
+ * Get all users
+ */
+export const getUsers = <ThrowOnError extends boolean = false>(options?: Options<GetUsersData, ThrowOnError>): RequestResult<GetUsersResponses, GetUsersErrors, ThrowOnError> => (options?.client ?? client).get<GetUsersResponses, GetUsersErrors, ThrowOnError>({ url: '/users', ...options });
 
 /**
  * Login with usercode. Only for testing purposes

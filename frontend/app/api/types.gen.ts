@@ -324,6 +324,33 @@ export type GetUsersCurrentResponses = {
 
 export type GetUsersCurrentResponse = GetUsersCurrentResponses[keyof GetUsersCurrentResponses];
 
+export type GetUsersData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/users';
+};
+
+export type GetUsersErrors = {
+    /**
+     * Unauthorized.
+     */
+    401: unknown;
+    /**
+     * Unexpected Server error.
+     */
+    '5XX': unknown;
+};
+
+export type GetUsersResponses = {
+    /**
+     * All users
+     */
+    200: Array<User>;
+};
+
+export type GetUsersResponse = GetUsersResponses[keyof GetUsersResponses];
+
 export type PostAuthUsercodeData = {
     body?: never;
     path?: never;
