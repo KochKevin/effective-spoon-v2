@@ -4,6 +4,9 @@ import StartChargement from '~/components/chargment/StartChargement.vue';
 import ChargementCompleted from '~/components/chargment/ChargementCompleted.vue';
 import ChargementQRCode from '~/components/chargment/ChargementQRCode.vue';
 import { sseBus } from '~/plugins/02.sse.client';
+import Button from '~/components/ui/button/Button.vue';
+import { type UserRole } from '~/api';
+import { UserRoundArrowLeft } from '@lucide/vue';
 
 const state = ref(0)
 const checkoutUrl = ref('')
@@ -61,6 +64,17 @@ sseBus.on((event) => {
 
 <template>
 
+
+    <div v-if="userStore.currentUser?.role == 'admin'">
+
+        <Button>
+            <NuxtLink to="/admin/dashboard">
+                Admindashboard
+            </NuxtLink>
+        </Button>
+
+    </div>
+    
 
     <StartChargement v-if="state === 0" @create-chargement="createChargement"/>
 

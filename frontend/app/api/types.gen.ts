@@ -39,9 +39,12 @@ export type User = {
     userId: string;
     name: string;
     balance: number;
+    role: UserRole;
 };
 
-export type SseEvent = 'user.login' | 'shoppingcart.update' | 'chargement_intent.completed';
+export type SseEvent = 'user.login' | 'shoppingcart.update' | 'chargement_intent.completed' | 'event.end';
+
+export type UserRole = 'user' | 'admin';
 
 export type CreateChargement = {
     amountToAdd: number;
@@ -303,6 +306,13 @@ export type GetUsersCurrentData = {
     path?: never;
     query?: never;
     url: '/users/current';
+};
+
+export type GetUsersCurrentErrors = {
+    /**
+     * Unexpected Server error.
+     */
+    '5XX': unknown;
 };
 
 export type GetUsersCurrentResponses = {
