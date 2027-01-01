@@ -40,6 +40,8 @@ jobs:
       - uses: actions/checkout@master
       - id: govulncheck
         uses: golang/govulncheck-action@v1
+        with:
+          go-package: ./backend
 
   gotest:
     name: gotest
@@ -49,6 +51,6 @@ jobs:
     - name: Run custom command
       uses: cedrickring/golang-action@1.6.0
       with:
-        args: go test -race -cover ./backend/
+        args: go test -race -cover ./backend/internal
 
       
