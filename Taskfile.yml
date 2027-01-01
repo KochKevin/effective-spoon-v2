@@ -2,14 +2,15 @@
 
 version: '3'
 
-vars:
-  GREETING: Hello, world!
-
 tasks:
   default:
-    desc: Print a greeting message
+    desc: Welcome
     cmds:
       - echo "{{.GREETING}}"
+      - echo "Run go tool task setup to install required tooling, build and sync the frontend to resolve go compiler errors"
+      - echo "Run go tool task dev to start frontend and backend server"
+      - echo "Run go tool task frontend-api to generate the api client in the web frontend"
+      - echo "Run go tool task test-rfid or go tool task test-rfid test-barcode to test input"
     silent: true
 
 
@@ -23,6 +24,9 @@ tasks:
     cmds:
     - task: _setup:backend
     - task: _setup:frontend
+    - task: _build:frontend
+    - task: _sync:assets
+    - echo "You are ready for development!"
 
   _setup:backend:
     desc: Only install backend tooling if the dependencies have changedd
