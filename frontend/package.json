@@ -28,7 +28,7 @@
     "nuxt": "^4.4.8",
     "pinia": "^3.0.4",
     "qrcode.vue": "^3.10.0",
-    "reka-ui": "^2.13.2",
+    "reka-ui": "^2.13.3",
     "shadcn-nuxt": "^2.7.4",
     "tailwind-merge": "^3.6.0",
     "vee-validate": "^4.15.1",

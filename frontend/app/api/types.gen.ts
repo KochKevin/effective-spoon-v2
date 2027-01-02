@@ -42,6 +42,12 @@ export type User = {
     role: UserRole;
 };
 
+export type CreateUser = {
+    name: string;
+    usercode: string;
+    role: UserRole;
+};
+
 export type SseEvent = 'user.login' | 'shoppingcart.update' | 'chargement_intent.completed' | 'event.end';
 
 export type UserRole = 'user' | 'admin';
@@ -337,6 +343,10 @@ export type GetUsersErrors = {
      */
     401: unknown;
     /**
+     * Forbidden.
+     */
+    403: unknown;
+    /**
      * Unexpected Server error.
      */
     '5XX': unknown;
@@ -350,6 +360,37 @@ export type GetUsersResponses = {
 };
 
 export type GetUsersResponse = GetUsersResponses[keyof GetUsersResponses];
+
+export type PostUsersData = {
+    body: CreateUser;
+    path?: never;
+    query?: never;
+    url: '/users';
+};
+
+export type PostUsersErrors = {
+    /**
+     * Unauthorized.
+     */
+    401: unknown;
+    /**
+     * Forbidden.
+     */
+    403: unknown;
+    /**
+     * Unexpected Server error.
+     */
+    '5XX': unknown;
+};
+
+export type PostUsersResponses = {
+    /**
+     * Created User
+     */
+    201: User;
+};
+
+export type PostUsersResponse = PostUsersResponses[keyof PostUsersResponses];
 
 export type PostAuthUsercodeData = {
     body?: never;
