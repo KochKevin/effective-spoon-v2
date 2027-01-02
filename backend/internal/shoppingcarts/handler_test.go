@@ -10,7 +10,7 @@ import (
 	"github.com/KochKevin/effective-spoon-v2/internal/shoppingcarts"
 	shoppingcartsclient "github.com/KochKevin/effective-spoon-v2/internal/shoppingcarts/generated/client"
 	"github.com/KochKevin/effective-spoon-v2/internal/testutil/testenv"
-	"github.com/KochKevin/effective-spoon-v2/internal/users"
+	userssapi "github.com/KochKevin/effective-spoon-v2/internal/users/generated"
 	"github.com/stretchr/testify/require"
 )
 
@@ -22,7 +22,7 @@ func Test_CreateEmptyCart(t *testing.T) {
 
 	c := requireClient(t, env)
 
-	user := login(t, env)
+	user := env.Login(t, userssapi.UserRoleUser)
 
 	//Create Cart
 	res, err := c.PostShoppingCartsCurrentWithResponse(t.Context())
@@ -45,7 +45,7 @@ func Test_CreateCartAndAddProduct(t *testing.T) {
 	t.Parallel()
 	env := testenv.New(t)
 	c := requireClient(t, env)
-	user := login(t, env)
+	user := env.Login(t, userssapi.UserRoleUser)
 	//Create Cart
 	_, err := c.PostShoppingCartsCurrentWithResponse(t.Context())
 	require.NoError(t, err, "no error at posting shopping cart")
@@ -75,7 +75,7 @@ func Test_RemoveProductFromCartWithOneProduct(t *testing.T) {
 	t.Parallel()
 	env := testenv.New(t)
 	c := requireClient(t, env)
-	user := login(t, env)
+	user := env.Login(t, userssapi.UserRoleUser)
 	//Create Cart
 	_, err := c.PostShoppingCartsCurrentWithResponse(t.Context())
 	require.NoError(t, err, "no error at posting shopping cart")
@@ -107,7 +107,7 @@ func Test_RemoveProductFromEmptyCart(t *testing.T) {
 	t.Parallel()
 	env := testenv.New(t)
 	c := requireClient(t, env)
-	user := login(t, env)
+	user := env.Login(t, userssapi.UserRoleUser)
 
 	//Create Cart
 	_, err := c.PostShoppingCartsCurrentWithResponse(t.Context())
@@ -139,7 +139,7 @@ func Test_AddProductDuplicates(t *testing.T) {
 	t.Parallel()
 	env := testenv.New(t)
 	c := requireClient(t, env)
-	user := login(t, env)
+	user := env.Login(t, userssapi.UserRoleUser)
 
 	//Create Cart
 	_, err := c.PostShoppingCartsCurrentWithResponse(t.Context())
@@ -176,7 +176,7 @@ func Test_AddMultipleDifferentKindOfProducts(t *testing.T) {
 	t.Parallel()
 	env := testenv.New(t)
 	c := requireClient(t, env)
-	user := login(t, env)
+	user := env.Login(t, userssapi.UserRoleUser)
 
 	//Create Cart
 	_, err := c.PostShoppingCartsCurrentWithResponse(t.Context())
@@ -220,7 +220,6 @@ func Test_AddMultipleDifferentKindOfProducts(t *testing.T) {
 
 }
 
-
 func requireLineItem(t *testing.T, l shoppingcartsclient.LineItem, p products.Product, productAmount int) {
 	require.Equal(t, p.Id.String(), l.ProductId, "should be the correct product id")
 	require.Equal(t, productAmount, l.Amount, fmt.Sprint("should have an amount of ", productAmount))
@@ -263,16 +262,4 @@ func removeProduct(t *testing.T, c *shoppingcartsclient.ClientWithResponses, p p
 	)
 	require.NoError(t, err, "no error at removing product from shopping cart")
 	return resp
-}
-
-func login(t *testing.T, env *testenv.Env) users.User {
-	//Create User
-	user, err := env.SeedUser(t)
-	require.NoError(t, err, "no error seeding a user")
-
-	//Login User
-	err = env.App.Services.Input.EnterRfid(t.Context(), string(user.Code))
-	require.NoError(t, err, "no error at login")
-
-	return user
 }

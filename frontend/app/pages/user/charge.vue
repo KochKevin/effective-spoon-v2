@@ -68,8 +68,8 @@ sseBus.on((event) => {
     <div v-if="userStore.currentUser?.role == 'admin'">
 
         <Button>
-            <NuxtLink to="/admin/dashboard">
-                Admindashboard
+            <NuxtLink to="/admin/#">
+                Admin Dashboard
             </NuxtLink>
         </Button>
 

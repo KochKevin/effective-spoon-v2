@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/oapi-codegen/oapi-codegen/main/configuration-schema.json
 
-# run: go tool oapi-codegen -config oapi-codegen.yaml ../../../docs/openapi.yaml
+# run: go tool oapi-codegen -config oapi-codegen-server.yaml ../../../docs/openapi.yaml
 package: userssapi
 generate:
   chi-server: true

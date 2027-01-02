@@ -8,13 +8,14 @@ import (
 	"github.com/KochKevin/effective-spoon-v2/internal/money"
 	"github.com/KochKevin/effective-spoon-v2/internal/products"
 	"github.com/KochKevin/effective-spoon-v2/internal/users"
+	userssapi "github.com/KochKevin/effective-spoon-v2/internal/users/generated"
 	"github.com/google/uuid"
 )
 
 // Create user and return it
-func (e *Env) SeedUser(t *testing.T) (users.User, error) {
+func (e *Env) SeedUser(t *testing.T, role userssapi.UserRole) (users.User, error) {
 
-	user := users.NewUser("Test User", money.MoneyFrom(0), "usercode1")
+	user := users.NewUser("Test User", money.MoneyFrom(0), "usercode1", role)
 
 	return user, e.App.Txm.WithTx(t.Context(), func(tx *sql.Tx) error {
 		err := e.App.Repos.Users.CreateUser(

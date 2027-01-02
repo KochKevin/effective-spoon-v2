@@ -22,6 +22,7 @@ type Querier interface {
 	DeleteAllLineItemsOfShoppingCart(ctx context.Context, shoppingCartID uuid.UUID) error
 	DeleteShoppingCart(ctx context.Context, id uuid.UUID) error
 	GetAllProducts(ctx context.Context) ([]Product, error)
+	GetAllUsers(ctx context.Context) ([]GetAllUsersRow, error)
 	GetChargementIntent(ctx context.Context, id uuid.UUID) (Chargement, error)
 	GetEvent(ctx context.Context, id uuid.UUID) (Event, error)
 	GetEventByStatus(ctx context.Context, status string) (Event, error)
