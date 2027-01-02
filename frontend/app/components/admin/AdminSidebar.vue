@@ -38,7 +38,7 @@ import { ArrowBigLeft, ArrowLeft, ArrowRight, Code, Cog, Home, Icon, Package, Us
     <Sidebar>
       <SidebarHeader class="flex flex-row items-center gap-4">
         <Cog/>
-        <span>Admin Dashboard</span>
+        <span class="font-bold">Admin Dashboard</span>
       </SidebarHeader>
 
       <SidebarContent>
@@ -67,7 +67,7 @@ import { ArrowBigLeft, ArrowLeft, ArrowRight, Code, Cog, Home, Icon, Package, Us
        <Button>
             <NuxtLink to="/dashboard" class="flex items-center gap-4">
                 <ArrowLeft/>
-                <span>Zurück</span>
+                <span>Zurück zur Kasse</span>
             </NuxtLink>
         </Button>
       </SidebarFooter>
@@ -75,7 +75,7 @@ import { ArrowBigLeft, ArrowLeft, ArrowRight, Code, Cog, Home, Icon, Package, Us
 
     </Sidebar>
 
-    <SidebarInset>
+    <SidebarInset class="rounded">
         <slot/>
        </SidebarInset>
 

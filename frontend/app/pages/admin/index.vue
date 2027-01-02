@@ -12,10 +12,7 @@ import AdminSidebar from '~/components/admin/AdminSidebar.vue';
 <template>
     
    <AdminSidebar>
-     
-      <div>
-
-      </div>
+   
 
    </AdminSidebar>
 

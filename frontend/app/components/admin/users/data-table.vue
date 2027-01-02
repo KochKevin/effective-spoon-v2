@@ -25,7 +25,34 @@ const table = useTable({
 </script>
 
 <template>
-  <div class="border rounded-md">
+
+
+
+    
+
+  <div class="border rounded-md p-4 gap-4">
+
+    <div class="flex flex-row items-center ">
+      <Input
+
+        class="max-w-sm flex-6"
+        placeholder="Nach Name Filtern"
+        :model-value="table.getColumn('name')?.getFilterValue() as string"
+        @update:model-value="table.getColumn('name')?.setFilterValue($event)"
+      />
+
+      <div class="flex-2"/>
+
+        <Button class="flex-2">
+            <NuxtLink href="/admin/users/create">
+              Neuen Nutzer Erstellen
+            </NuxtLink>
+        </Button>
+
+    </div>
+
+
+    
     <Table>
       <TableHeader>
         <TableRow v-for="headerGroup in table.getHeaderGroups()" :key="headerGroup.id">
