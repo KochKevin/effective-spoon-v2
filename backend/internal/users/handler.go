@@ -49,10 +49,10 @@ func (a *Api) GetUsers(ctx context.Context, request userssapi.GetUsersRequestObj
 
 	users, err := a.Service.GetAll(ctx, userId)
 	if err != nil {
-		if errors.Is(err, apperrors.Unauthorized) {
+		if errors.Is(err, apperrors.ErrUnauthorized) {
 			return userssapi.GetUsers401Response{}, nil
 		}
-		if errors.Is(err, apperrors.Forbidden) {
+		if errors.Is(err, apperrors.ErrForbidden) {
 			return userssapi.GetUsers403Response{}, nil
 		}
 		return userssapi.GetUsers5XXResponse{StatusCode: 500}, nil

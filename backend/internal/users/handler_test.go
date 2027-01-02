@@ -21,10 +21,13 @@ func Test_GetAllUsers(t *testing.T) {
 
 	//Create 2 Users. Admin and User. Login with Admin
 	env.Login(t, userssapi.UserRoleAdmin)
-	env.SeedUser(t, userssapi.UserRoleUser)
+	require.NoError(t, err)
+	_, err = env.SeedUser(t, userssapi.UserRoleUser)
+	require.NoError(t, err)
 
 	//Get Users
 	res, err := c.GetUsersWithResponse(t.Context())
+	require.NoError(t, err)
 
 	//Check return value
 	require.Equal(t, http.StatusOK, res.StatusCode(), "has wrong status code")
@@ -50,6 +53,7 @@ func Test_GetAllUsers_Forbidden(t *testing.T) {
 
 	//Get Users
 	res, err := c.GetUsersWithResponse(t.Context())
+	require.NoError(t, err)
 
 	//Check return value
 	require.Equal(t, http.StatusForbidden, res.StatusCode(), "has wrong status code")
@@ -70,6 +74,7 @@ func Test_GetAllUsers_Unauthorized(t *testing.T) {
 
 	//Get Users
 	res, err := c.GetUsersWithResponse(t.Context())
+	require.NoError(t, err)
 
 	//Check return value
 	require.Equal(t, http.StatusUnauthorized, res.StatusCode(), "has wrong status code")

@@ -1,6 +1,6 @@
-package apperrors 
+package apperrors
 
 import "errors"
 
-var Unauthorized = errors.New("Unauthorized")
-var Forbidden = errors.New("Forbidden")
+var ErrUnauthorized = errors.New("Unauthorized")
+var ErrForbidden = errors.New("Forbidden")
