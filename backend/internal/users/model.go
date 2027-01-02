@@ -8,12 +8,13 @@ import (
 
 type Usercode string
 
-func NewUser(name string, startBalance money.Money, code Usercode) User {
+func NewUser(name string, startBalance money.Money, code Usercode, role userssapi.UserRole) User {
 	return User{
 		Id:      uuid.New(),
 		Name:    name,
 		Balance: startBalance,
 		Code:    code,
+		Role:    role,
 	}
 }
 

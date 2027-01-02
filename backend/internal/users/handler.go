@@ -52,6 +52,9 @@ func (a *Api) GetUsers(ctx context.Context, request userssapi.GetUsersRequestObj
 		if errors.Is(err, apperrors.Unauthorized) {
 			return userssapi.GetUsers401Response{}, nil
 		}
+		if errors.Is(err, apperrors.Forbidden) {
+			return userssapi.GetUsers403Response{}, nil
+		}
 		return userssapi.GetUsers5XXResponse{StatusCode: 500}, nil
 	}
 

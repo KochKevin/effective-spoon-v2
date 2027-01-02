@@ -12,6 +12,8 @@ import (
 	"github.com/KochKevin/effective-spoon-v2/internal/application"
 	"github.com/KochKevin/effective-spoon-v2/internal/config"
 	"github.com/KochKevin/effective-spoon-v2/internal/infrastructure"
+	"github.com/KochKevin/effective-spoon-v2/internal/users"
+	userssapi "github.com/KochKevin/effective-spoon-v2/internal/users/generated"
 	"github.com/pressly/goose/v3"
 	"github.com/stretchr/testify/require"
 	_ "modernc.org/sqlite"
@@ -89,4 +91,17 @@ func migrate(t *testing.T, db *sql.DB, logger *slog.Logger) {
 		return
 	}
 
+}
+
+// Create new User and Login with it
+func (env *Env) Login(t *testing.T, role userssapi.UserRole) users.User {
+	//Create User
+	user, err := env.SeedUser(t, role)
+	require.NoError(t, err, "no error seeding a user")
+
+	//Login User
+	err = env.App.Services.Input.EnterRfid(t.Context(), string(user.Code))
+	require.NoError(t, err, "no error at login")
+
+	return user
 }

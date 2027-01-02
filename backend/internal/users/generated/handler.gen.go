@@ -262,6 +262,14 @@ func (response GetUsers401Response) VisitGetUsersResponse(w http.ResponseWriter)
 	return nil
 }
 
+type GetUsers403Response struct {
+}
+
+func (response GetUsers403Response) VisitGetUsersResponse(w http.ResponseWriter) error {
+	w.WriteHeader(403)
+	return nil
+}
+
 type GetUsers5XXResponse struct {
 	StatusCode int
 }
