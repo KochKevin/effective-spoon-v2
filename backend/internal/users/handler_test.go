@@ -49,7 +49,8 @@ func Test_GetAllUsers_Forbidden(t *testing.T) {
 
 	//Create 2 Users. Two Users. Login with Admin
 	env.Login(t, userssapi.UserRoleUser)
-	env.SeedUser(t, userssapi.UserRoleUser)
+	_, err = env.SeedUser(t, userssapi.UserRoleUser)
+	require.NoError(t, err)
 
 	//Get Users
 	res, err := c.GetUsersWithResponse(t.Context())
@@ -70,7 +71,8 @@ func Test_GetAllUsers_Unauthorized(t *testing.T) {
 
 	//Create 2 Users. Two Users. Dont Login
 	env.Login(t, userssapi.UserRoleUser)
-	env.SeedUser(t, userssapi.UserRoleUser)
+	_, err = env.SeedUser(t, userssapi.UserRoleUser)
+	require.NoError(t, err)
 
 	//Get Users
 	res, err := c.GetUsersWithResponse(t.Context())
